@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7eee7">
+  <meta name="description" content="Descubrí fragancias, explorá nuestras colecciones y consultá por WhatsApp.">
+  <title>Perfumes A y M | Catálogo de fragancias</title>
+  <link rel="icon" href="Assets/image/logo.png">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <div class="announcement" data-text="anuncio">FRAGANCIAS PARA CADA MOMENTO · CONSULTAS DIRECTAS POR WHATSAPP</div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#inicio" aria-label="Ir al inicio">
+        <img class="logo" src="Assets/image/logo.png" alt="" onerror="this.outerHTML='<span class=brand-mark>AM</span>'">
+        <span><span class="brand-name" data-text="nombre">Perfumes A y M</span><span class="brand-sub" data-text="eslogan">ESENCIA · ESTILO · PERSONALIDAD</span></span>
+      </a>
+      <nav class="nav" id="mainNav" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a><a href="#categorias">Categorías</a><a href="#catalogo">Catálogo</a><a href="#ofertas">Ofertas</a><a href="#regalos">Para regalar</a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-btn" href="#favoritos" aria-label="Ver favoritos" title="Favoritos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.8 8.8c0 5.2-8.8 10-8.8 10s-8.8-4.8-8.8-10a4.7 4.7 0 0 1 8.8-2.3 4.7 4.7 0 0 1 8.8 2.3Z"/></svg><span class="count" id="favoriteCount">0</span>
+        </a>
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <div class="hero-wrap">
+      <section class="hero" aria-label="Promociones destacadas">
+        <div class="slides" id="slides">
+        </div>
+        <button class="slide-arrow prev" id="prevSlide" aria-label="Diapositiva anterior">‹</button>
+        <button class="slide-arrow next" id="nextSlide" aria-label="Diapositiva siguiente">›</button>
+        <div class="slide-dots" id="slideDots" aria-label="Elegir diapositiva"></div>
+      </section>
+    </div>
+
+    <div class="trust-row">
+      <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h11v11H3zM14 10h4l3 3v5h-7z"/><circle cx="7.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg>Atención personalizada</div>
+      <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Consultá medios de pago</div>
+      <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v18M5 8h14M7 8c0 3 2 4 5 4s5 1 5 4-2 5-5 5-5-2-5-5"/></svg>Promociones especiales</div>
+    </div>
+
+    <section class="content-section" id="categorias">
+      <div class="section-heading"><span class="eyebrow">Explorá nuestro universo</span><h2>Encontrá tu estilo</h2><p>Distintas inspiraciones, una fragancia para cada personalidad.</p></div>
+      <div class="category-grid">
+        <a class="category-card" href="#catalogo" data-category-link="disenador"><div><span>Elegancia y estilo</span><h3>Diseñador</h3><p>Clásicos y favoritos de grandes casas.</p></div><span class="category-link">Explorar colección →</span></a>
+        <a class="category-card" href="#catalogo" data-category-link="nicho"><div><span>Perfumería exclusiva</span><h3>Nicho</h3><p>Creaciones con carácter y personalidad.</p></div><span class="category-link">Explorar colección →</span></a>
+        <a class="category-card" href="#catalogo" data-category-link="arabes"><div><span>Esencias orientales</span><h3>Árabes</h3><p>Aromas intensos y memorables.</p></div><span class="category-link">Explorar colección →</span></a>
+      </div>
+    </section>
+
+    <section class="content-section" id="catalogo">
+      <div class="section-heading"><span class="eyebrow">Nuestra selección</span><h2>Perfumes destacados</h2><p>Buscá por nombre o explorá las categorías disponibles.</p></div>
+      <div class="toolbar">
+        <label class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="searchInput" type="search" placeholder="Buscar perfume o marca..." aria-label="Buscar perfumes"></label>
+        <div class="filter-row" id="categoryFilters">
+          <button class="filter-chip active" data-filter="todos">Todos</button><button class="filter-chip" data-filter="disenador">Diseñador</button><button class="filter-chip" data-filter="nicho">Nicho</button><button class="filter-chip" data-filter="arabes">Árabes</button>
+        </div>
+      </div>
+      <div class="filter-row" id="scentFilters" style="margin-bottom:20px">
+        <button class="filter-chip active" data-scent="todos">Todos los aromas</button><button class="filter-chip" data-scent="dulce">Dulces</button><button class="filter-chip" data-scent="cítrico">Cítricos</button><button class="filter-chip" data-scent="amaderado">Amaderados</button><button class="filter-chip" data-scent="floral">Florales</button><button class="filter-chip" data-scent="fresco">Frescos</button><button class="filter-chip" data-scent="especiado">Especiados</button><button class="filter-chip" data-scent="avainillado">Avainillados</button><button class="filter-chip" data-scent="frutal">Frutales</button><button class="filter-chip" data-scent="oriental">Orientales</button><button class="filter-chip" data-scent="acuático">Acuáticos</button>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="content-section" id="favoritos">
+      <div class="section-heading"><span class="eyebrow">Tu selección personal</span><h2>Mis favoritos</h2><p>Las fragancias que guardaste para volver a verlas.</p></div>
+      <div class="product-grid" id="favoriteGrid"><div class="empty-state">Todavía no guardaste perfumes. Tocá el corazón de una fragancia para agregarla acá.</div></div>
+    </section>
+
+    <section class="offer-banner" id="ofertas">
+      <div><span class="eyebrow" style="color:#8b6c55">Un mimo para vos</span><h2 data-text="promo_titulo">Promociones para disfrutar.</h2><p data-text="promo_texto">Descubrí las ofertas vigentes y encontrá tu próxima fragancia a un precio especial. Consultá disponibilidad y condiciones.</p><a class="primary-btn" href="#catalogo">Ver perfumes <span>→</span></a></div>
+      <img src="Assets/image/promo.jpg" alt="Promociones" onerror="this.onerror=null;this.src='Assets/image/sin-foto.svg'">
+    </section>
+
+    <section class="content-section" id="regalos">
+      <div class="section-heading"><span class="eyebrow">Un regalo con intención</span><h2>¿Para quién estás buscando?</h2><p>Ideas para encontrar ese detalle especial.</p></div>
+      <div class="gift-grid">
+        <a class="gift-card" href="#catalogo" data-gift="mamá"><span class="gift-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20s-8-4.5-8-10a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 5.5-8 10-8 10Z"/></svg></span><h3>Para mamá</h3><p>Fragancias delicadas y especiales.</p></a>
+        <a class="gift-card" href="#catalogo" data-gift="papá"><span class="gift-icon" style="background:var(--sage)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 4h8l2 5-6 11L6 9zM8 4l4 5 4-5M6 9h12"/></svg></span><h3>Para papá</h3><p>Aromas con carácter y presencia.</p></a>
+        <a class="gift-card" href="#catalogo" data-gift="pareja"><span class="gift-icon" style="background:var(--lavender)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.8 8.8c0 5.2-8.8 10-8.8 10s-8.8-4.8-8.8-10a4.7 4.7 0 0 1 8.8-2.3 4.7 4.7 0 0 1 8.8 2.3Z"/></svg></span><h3>Para tu pareja</h3><p>Un detalle para compartir.</p></a>
+        <a class="gift-card" href="#catalogo" data-gift="ocasión especial"><span class="gift-icon" style="background:#f2e3c9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 10h16v11H4zM2 7h20v3H2zM12 7v14M12 7H7.5a2.5 2.5 0 1 1 2.5-2.5V7Zm0 0h4.5A2.5 2.5 0 1 0 14 4.5V7Z"/></svg></span><h3>Ocasión especial</h3><p>Cumpleaños, aniversarios y más.</p></a>
+      </div>
+    </section>
+
+    <section class="newsletter">
+      <span class="eyebrow">Estamos para ayudarte</span><h2>¿No sabés qué fragancia elegir?</h2><p>Escribinos y te ayudamos a encontrar una opción según tus gustos.</p><a class="primary-btn" id="helpWhatsapp" href="#" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div><div class="brand"><img class="logo" src="Assets/image/logo.png" alt="" onerror="this.outerHTML='<span class=brand-mark>AM</span>'"><span><span class="brand-name" data-text="nombre">Perfumes A y M</span><span class="brand-sub" data-text="eslogan">ESENCIA · ESTILO · PERSONALIDAD</span></span></div><p>Un espacio para descubrir fragancias que acompañan tu estilo.</p></div>
+      <div><h4>Explorá</h4><div class="footer-links"><a href="#catalogo">Catálogo</a><a href="#ofertas">Ofertas</a><a href="#regalos">Para regalar</a><a href="#categorias">Categorías</a></div></div>
+      <div><h4>Contacto</h4><div class="footer-links"><a id="footerWhatsapp" href="#" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/perfu_aym?dmpr=NzVlZXNyb3g0bGp5" id="instagramLink" target="_blank" rel="noopener">Instagram</a><span>Medios de pago: consultar</span></div></div>
+    </div>
+    <div class="copyright">© <span id="year"></span> Perfumes A y M. Todos los derechos reservados.<br><a class="credito" href="https://www.instagram.com/tec.martiin?bqrl=MWpsNXplbHlhb3hkNQ==" target="_blank" rel="noopener">Creado por IG: tec.martiin</a></div>
+  </footer>
+
+  <a class="whatsapp-float" id="floatingWhatsapp" href="#" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.2l5.7-1.5A11.8 11.8 0 1 0 20.5 3.5ZM12 21a9.7 9.7 0 0 1-4.9-1.3l-.4-.2-3.4.9.9-3.3-.2-.4A9.7 9.7 0 1 1 12 21Zm5.3-7.3c-.3-.2-1.7-.8-2-.9s-.5-.2-.7.2-.8.9-1 1.1-.4.2-.7.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6s-.7-1.6-1-2.2c-.2-.5-.5-.5-.7-.5H7.4c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.2 1.4 3.4c.2.2 2.4 3.7 5.8 5.1.8.3 1.4.5 1.9.6.8.2 1.5.2 2 .1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.5Z"/></svg>
+  </a>
+
+  <script src="app.js"></script>
+</body>
+</html>
