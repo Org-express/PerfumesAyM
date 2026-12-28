@@ -1,0 +1,5 @@
+# Pegá después del = el enlace CSV publicado de cada pestaña de Google.
+# Si queda vacío, la página usa el .txt correspondiente.
+perfumes = https://docs.google.com/spreadsheets/d/e/2PACX-1vSRwrI_4L-AqKJhRC9ZE7h5Wm7dXCz3rDczSfguAfNnbAEfWZxBxkdXEoyrZJhSbJEccP4gkV2HKBGr/pub?gid=938739472&single=true&output=csv
+carrusel = https://docs.google.com/spreadsheets/d/e/2PACX-1vSRwrI_4L-AqKJhRC9ZE7h5Wm7dXCz3rDczSfguAfNnbAEfWZxBxkdXEoyrZJhSbJEccP4gkV2HKBGr/pub?gid=2050192099&single=true&output=csv
+config = https://docs.google.com/spreadsheets/d/e/2PACX-1vSRwrI_4L-AqKJhRC9ZE7h5Wm7dXCz3rDczSfguAfNnbAEfWZxBxkdXEoyrZJhSbJEccP4gkV2HKBGr/pub?gid=1742481250&single=true&output=csv

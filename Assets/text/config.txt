@@ -1,0 +1,8 @@
+# Cambiá solo lo que está después del =
+nombre = Perfumes A y M
+eslogan = ESENCIA · ESTILO · PERSONALIDAD
+anuncio = FRAGANCIAS PARA CADA MOMENTO · CONSULTAS POR WHATSAPP
+whatsapp = 5493329539104
+instagram = https://www.instagram.com/perfu_aym?dmpr=NzVlZXNyb3g0bGp5
+promo_titulo = Promociones para disfrutar.
+promo_texto = Consultá las ofertas vigentes, disponibilidad y condiciones.

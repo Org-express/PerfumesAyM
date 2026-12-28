@@ -1,0 +1,8 @@
+# Un perfume por línea, separando con |
+# Precio: "$50.000" o, en oferta, "$50.000 > $45.000" (antes > ahora)
+# id | nombre | marca | categoría | género | aromas | regalo para | etiqueta | precio
+P001 | Khamrah | Lattafa | Árabes | Unisex | dulce, especiado | ocasión especial | 15% OFF | $60.000 > $51.000
+P002 | Le Beau Le Parfum | Jean Paul Gaultier | Diseñador | Masculino | dulce, amaderado | papá, pareja | Favorito | $120.000
+P003 | Good Girl | Carolina Herrera | Diseñador | Femenino | dulce, floral | mamá, pareja | 10% OFF | $150.000 > $135.000
+P004 | Aventus | Creed | Nicho | Masculino | fresco, amaderado, cítrico | papá, ocasión especial | Nicho | $300.000
+# La foto se llama igual que el id: P001.jpg (o .png / .webp)

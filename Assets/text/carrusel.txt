@@ -1,0 +1,4 @@
+# texto chico | título | descripción | botón | destino | foto
+Tu esencia, tu elección | Encontrá una fragancia que hable de vos. | Aromas para cada estilo y ocasión. | Explorar catálogo | #catalogo | slide1.jpg
+Un detalle especial | Regalá momentos, regalá fragancias. | Ideas para mamá, papá o tu pareja. | Descubrir regalos | #regalos | slide2.jpg
+Promociones especiales | Tu próxima fragancia te está esperando. | Conocé las promos y novedades. | Ver promociones | #ofertas | slide3.jpg
