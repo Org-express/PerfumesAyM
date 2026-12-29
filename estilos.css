@@ -174,3 +174,5 @@
     .copyright{border-color:var(--line);color:var(--muted)}
     .whatsapp-float{z-index:30;background:#1f8f5f;color:#fff;border:2px solid var(--gold)}
     .whatsapp-float svg{width:30px;height:30px}
+    .stock{font-size:.72rem;margin:0 0 9px;color:var(--silver)}
+    .stock.ok{color:#8fc7a0}.stock.encargo{color:var(--gold)}.stock.no{color:#e08a86}

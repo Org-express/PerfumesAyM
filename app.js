@@ -33,14 +33,25 @@ async function table(name,links){
     const i=l.indexOf("="); return [l.slice(0,i).trim(),l.slice(i+1).trim()];
   });
 }
-// Busca la foto del perfume como ID.jpg, ID.png o ID.webp
+// Foto: primero la columna "imagen" (si se llenó), después el ID; si nada carga, el frasco
 window.otraFoto=el=>{
-  const ext=["png","webp"][el.dataset.n||0];
-  el.dataset.n=Number(el.dataset.n||0)+1;
-  if(ext) el.src=`${IMG}perfumes/${el.dataset.id}.${ext}`;
-  else {el.onerror=null;el.src=SIN_FOTO}
+  const lista=el.dataset.lista.split("|").filter(Boolean), next=lista.shift();
+  el.dataset.lista=lista.join("|");
+  if(next) el.src=next; else {el.onerror=null;el.src=SIN_FOTO}
 };
-const photo=p=>`<img src="${IMG}perfumes/${encodeURIComponent(p.id)}.jpg" data-id="${esc(encodeURIComponent(p.id))}" alt="${esc(p.name+" - "+p.brand)}" onerror="otraFoto(this)">`;
+function photo(p){
+  const names=n=>/\.(jpe?g|png|webp|gif|svg)$/i.test(n)?[n]:["jpg","png","webp"].map(e=>n+"."+e);
+  const [first,...rest]=[...(p.image?names(p.image):[]),...names(p.id)].map(f=>IMG+"perfumes/"+encodeURIComponent(f));
+  return `<img src="${first}" data-lista="${rest.join("|")}" alt="${esc(p.name+" - "+p.brand)}" onerror="otraFoto(this)">`;
+}
+// Unidades: un número, "consultar", "encargar" o "sin stock"
+function stock(p){
+  const v=norm(p.units);
+  if(/^\d+$/.test(v)) return +v>0?{key:"ok",text:+v===1?"Última unidad":`${+v} unidades`,button:"Consultar"}:stock({units:"sin stock"});
+  if(v==="sin stock") return {key:"no",text:"Sin stock",button:"Consultar reposición"};
+  if(v==="encargar") return {key:"encargo",text:"Por encargo",button:"Encargar"};
+  return {key:"consultar",text:"Consultar stock",button:"Consultar"};
+}
 const wa=msg=>`https://wa.me/${config.whatsapp.replace(/\D/g,"")}?text=${encodeURIComponent(msg)}`;
 const img=(src,alt)=>`<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" onerror="this.onerror=null;this.src='${SIN_FOTO}'">`;
 const HEART='<path d="M20.8 8.8c0 5.2-8.8 10-8.8 10s-8.8-4.8-8.8-10a4.7 4.7 0 0 1 8.8-2.3 4.7 4.7 0 0 1 8.8 2.3Z"/>';
@@ -55,6 +66,7 @@ function consulta(p){
 • Marca: ${p.brand}
 • Tipo: ${tipo}
 • Precio publicado: ${precio}
+• Disponibilidad: ${stock(p).text}
 ¿Está disponible? Quisiera saber sobre envío y formas de pago.`;
 }
 function card(p){
@@ -65,8 +77,9 @@ function card(p){
   ${photo(p)}</div>
   <div class="product-info"><div class="product-brand">${esc(p.brand)}</div><h3>${esc(p.name)}</h3>
   <p class="product-meta">${esc(p.gender)} · ${esc(CATS[p.cat]||p.cat)}</p>
+  <p class="stock ${stock(p).key}">${stock(p).text}</p>
   <div class="product-bottom"><span class="product-price">${price(p.price)}</span>
-  <a class="mini-link" target="_blank" rel="noopener" href="${wa(consulta(p))}">Consultar</a></div></div></article>`;
+  <a class="mini-link" target="_blank" rel="noopener" href="${wa(consulta(p))}">${stock(p).button}</a></div></div></article>`;
 }
 // "antes > ahora" tacha el primero; un solo precio es el actual
 function price(value){
@@ -132,8 +145,8 @@ function carousel(rows){
     const [c,p,s]=await Promise.all(["config","perfumes","carrusel"].map(n=>table(n,links)));
     c.forEach(([k,v])=>{if(k)config[k]=v});
     document.querySelectorAll("[data-text]").forEach(el=>{if(config[el.dataset.text])el.textContent=config[el.dataset.text]});
-    products=p.filter(r=>r[0]&&r[1]).map(([id,name,brand,c,gender,scents,forWho,tag="",price=""])=>(
-      {id,name,brand:brand||"",cat:norm(c),gender:gender||"",scents:norm(scents).split(/\s*,\s*/),for:norm(forWho).split(/\s*,\s*/),tag,price}));
+    products=p.filter(r=>r[0]&&r[1]).map(([id,name,brand,c,gender,scents,forWho,tag="",price="",units="",image=""])=>(
+      {id,name,brand:brand||"",cat:norm(c),gender:gender||"",scents:norm(scents).split(/\s*,\s*/),for:norm(forWho).split(/\s*,\s*/),tag,price,units,image}));
     carousel(s);render();
   }catch(e){
     console.error(e);
