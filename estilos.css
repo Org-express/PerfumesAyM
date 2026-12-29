@@ -1,4 +1,4 @@
-    :root{
+:root{
       --cream:#fbf7f2; --paper:#fffdfb; --ink:#262321; --muted:#82766e;
       --rose:#efd8d5; --rose-deep:#c98f91; --peach:#f4dfcf; --sage:#dce4d6;
       --lavender:#e7e0eb; --gold:#b89563; --line:#e9dfd7; --dark:#292522;
@@ -138,3 +138,39 @@
     .slide.solo{display:block;padding:0}
     .slide.solo a{display:block;height:100%}
     .slide.solo img{width:100%;height:100%;object-fit:contain}
+
+    /* Tema oscuro con dorado y plateado */
+    :root{--cream:#14120f;--paper:#1e1b17;--ink:#f2ece1;--muted:#b3a999;--line:#3b3429;--gold:#cda75f;--silver:#c5c8cd;--dark:#0a0908;--rose-deep:#9c7b3c;--shadow:0 14px 38px rgba(0,0,0,.45);color-scheme:dark}
+    h1,h2,h3,h4,.brand-name,.slide h1,.slide h2,.section-heading h2,.category-card h3,.product-info h3,.gift-card h3,.offer-banner h2,.newsletter h2,.footer-inner h4{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600}
+    .brand-name{text-transform:none;letter-spacing:.03em;font-size:1.35rem}
+    .product-info h3,.gift-card h3{font-size:1.3rem}
+    .announcement{color:var(--silver);border-bottom:1px solid var(--line)}
+    .site-header{background:rgba(20,18,15,.95);border-color:var(--line)}
+    .nav{color:var(--silver)}
+    .slide{background:linear-gradient(115deg,#0b0a09,#2a2117 60%,#6f5830)}
+    .slide:nth-child(2){background:linear-gradient(115deg,#0b0a09,#22242a 60%,#636873)}
+    .slide:nth-child(3){background:linear-gradient(115deg,#0b0a09,#26151a 60%,#5e2f3a)}
+    .primary-btn,.primary-btn:hover,.newsletter .primary-btn,.offer-banner .primary-btn{background:linear-gradient(135deg,#e6cc8c,#b8903f);color:#17120a}
+    .dot.active{background:var(--gold)}
+    .eyebrow,.offer-banner .eyebrow{color:var(--gold)!important}
+    .trust-item{background:var(--paper);color:var(--silver)}
+    .category-card:nth-child(n){background:linear-gradient(150deg,#26211a,#15130f);border:1px solid var(--gold)}
+    .category-card:nth-child(2){background:linear-gradient(150deg,#26282d,#141517);border-color:var(--silver)}
+    .category-card span,.category-card p{color:var(--silver)}
+    .category-card:after{border-color:rgba(205,167,95,.3)}
+    .filter-chip{color:var(--silver)}
+    .filter-chip.active,.filter-chip:hover{background:var(--gold);border-color:var(--gold);color:#17120a}
+    .product-photo{background:linear-gradient(145deg,#eef0f2,#cfd1d4)}
+    .product-tag,.favorite-btn{background:#171410;color:var(--gold)}
+    .favorite-btn.saved{color:#e6c36f}
+    .mini-link{border-color:var(--gold);color:var(--gold)}
+    .mini-link:hover{background:var(--gold);color:#17120a}
+    .offer-banner{background:linear-gradient(105deg,#0d0c0a,#2b2418);border:1px solid var(--gold)}
+    .offer-banner p{color:var(--silver)}
+    .gift-icon{background:#2d271c!important;color:var(--gold)}
+    .newsletter{border:1px solid var(--line)}
+    footer{background:var(--dark);padding-bottom:70px}
+    .footer-inner p,.footer-inner a{color:var(--silver)}
+    .copyright{border-color:var(--line);color:var(--muted)}
+    .whatsapp-float{z-index:30;background:#1f8f5f;color:#fff;border:2px solid var(--gold)}
+    .whatsapp-float svg{width:30px;height:30px}

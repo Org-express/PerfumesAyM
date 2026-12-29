@@ -46,6 +46,17 @@ const img=(src,alt)=>`<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" on
 const HEART='<path d="M20.8 8.8c0 5.2-8.8 10-8.8 10s-8.8-4.8-8.8-10a4.7 4.7 0 0 1 8.8-2.3 4.7 4.7 0 0 1 8.8 2.3Z"/>';
 const CATS={disenador:"Diseñador",nicho:"Nicho",arabes:"Árabe"};
 
+function consulta(p){
+  const precio=(p.price||"").split(">").pop().trim()||"A consultar";
+  const tipo=[CATS[p.cat]||p.cat,p.gender].filter(Boolean).join(" · ");
+  return `Hola, Perfumes A y M 👋 Quiero consultar por este perfume:
+• ID: ${p.id}
+• Nombre: ${p.name}
+• Marca: ${p.brand}
+• Tipo: ${tipo}
+• Precio publicado: ${precio}
+¿Está disponible? Quisiera saber sobre envío y formas de pago.`;
+}
 function card(p){
   const saved=favorites.has(p.id);
   return `<article class="product-card"><div class="product-photo">
@@ -55,7 +66,7 @@ function card(p){
   <div class="product-info"><div class="product-brand">${esc(p.brand)}</div><h3>${esc(p.name)}</h3>
   <p class="product-meta">${esc(p.gender)} · ${esc(CATS[p.cat]||p.cat)}</p>
   <div class="product-bottom"><span class="product-price">${price(p.price)}</span>
-  <a class="mini-link" target="_blank" rel="noopener" href="${wa(`Hola, quisiera consultar por ${p.name} de ${p.brand}. ¿Está disponible?`)}">Consultar</a></div></div></article>`;
+  <a class="mini-link" target="_blank" rel="noopener" href="${wa(consulta(p))}">Consultar</a></div></div></article>`;
 }
 // "antes > ahora" tacha el primero; un solo precio es el actual
 function price(value){
@@ -128,7 +139,7 @@ function carousel(rows){
     console.error(e);
     $("productGrid").innerHTML=empty("No se pudo cargar el catálogo. Revisá Assets/text y abrí la página desde GitHub Pages.");
   }
-  const url=wa("Hola, quisiera información sobre sus perfumes y promociones.");
+  const url=wa("Hola, Perfumes A y M 👋 Vi su página y quiero información.\n• Busco un perfume para: \n• Aromas que me gustan: \n• Localidad (para el envío): \n¿Me pueden asesorar?");
   ["helpWhatsapp","footerWhatsapp","floatingWhatsapp"].forEach(i=>$(i).href=url);
   if(config.instagram){$("instagramLink").href=config.instagram;$("instagramLink").target="_blank";$("instagramLink").hidden=false}
 })();
